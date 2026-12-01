@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/KartikPawar1411/CEAT-Investment-Banking-Project/actions/workflows/tests.yml/badge.svg)](https://github.com/KartikPawar1411/CEAT-Investment-Banking-Project/actions/workflows/tests.yml)
 ![sources](https://img.shields.io/badge/sources-82_dated%2C_660_traced_inputs-15354A)
-![checks](https://img.shields.io/badge/independent_checks-2,073-167D76)
+![checks](https://img.shields.io/badge/independent_checks-2,821-167D76)
 ![scope](https://img.shields.io/badge/valuation_date-6_Nov_2026-526A76)
 
 **Can CEAT Limited (NSE: CEATLTD) pay for a ₹300cr capacity tranche on schedule without breaking its cash floor? A quarterly three-statement model built from CEAT's filings says no.**
@@ -89,7 +89,8 @@ The normalized DCF gives ₹3,324 per share versus the ₹3,545.80 close. It ass
 - **Independent reconstructions.** Each model is rebuilt in Python, outside the workbook formulas, and compared:
   - 129 quality-control checks across 13,115 cached Excel formulas, including statement ties, beta and WACC;
   - 984 integrated checks on all five quarterly cases through FY31: cash and debt roll-forwards, first gaps, the terminal year, the eight DCF sensitivities and the reverse DCF;
-  - 816 checks on the NCD case and its pricing.
+  - 816 checks on the NCD case and its pricing;
+  - 748 checks on the working-capital analysis and its case.
 - **The written decision moves with the model.** The deck, brief and report must quote the same decision and figures as the workbook. A separate Excel copy is recalculated at a different tranche size and republished. At a ₹150cr tranche the same generators write **FINANCE BEFORE RELEASE** in the deck, brief and report, so the wording is driven by the model.
 - **Tests on every push** (GitHub Actions, Linux). CI runs:
   - the pytest suite (NCD spread and coverage arithmetic, sourced comparables, workbook vs independent rebuild);

@@ -23,7 +23,8 @@ def checks():
     grab = lambda pattern: re.search(pattern, text, re.M).group(1)  # noqa: E731
     return {'qc': grab(r'^(\d[\d,]*) checks passed, including'), 'formulas': grab(r'including ([\d,]+) cached Excel formulas'),
             'sheets': grab(r'formulas across (\d+) sheets'), 'source': grab(r'(\d[\d,]*) source checks'),
-            'model': grab(r'and (\d[\d,]*) integrated model checks'), 'ncd': grab(r'## NCD funding case\s+(\d[\d,]*) checks passed')}
+            'model': grab(r'and (\d[\d,]*) integrated model checks'), 'ncd': grab(r'## NCD funding case\s+(\d[\d,]*) checks passed'),
+            'wc': grab(r'## Working-capital analysis\s+(\d[\d,]*) checks passed')}
 
 
 def threshold():
@@ -46,7 +47,7 @@ def build():
 
 [![tests](https://github.com/{REPO}/actions/workflows/tests.yml/badge.svg)](https://github.com/{REPO}/actions/workflows/tests.yml)
 ![sources](https://img.shields.io/badge/sources-{len(sources)}_dated%2C_{len(register)}_traced_inputs-15354A)
-![checks](https://img.shields.io/badge/independent_checks-{sum(int(c[k].replace(',', '')) for k in ('qc', 'source', 'model', 'ncd')):,}-167D76)
+![checks](https://img.shields.io/badge/independent_checks-{sum(int(c[k].replace(',', '')) for k in ('qc', 'source', 'model', 'ncd', 'wc')):,}-167D76)
 ![scope](https://img.shields.io/badge/valuation_date-6_Nov_2026-526A76)
 
 **Can CEAT Limited (NSE: CEATLTD) pay for a {cash(v(FI, 'B5'))} capacity tranche on schedule without breaking its cash floor? A quarterly three-statement model built from CEAT's filings says no.**
@@ -127,7 +128,8 @@ FY27 standalone capex guidance was ₹1,400cr plus ₹100–150cr for CAMSO upst
 - **Independent reconstructions.** Each model is rebuilt in Python, outside the workbook formulas, and compared:
   - {c['qc']} quality-control checks across {c['formulas']} cached Excel formulas, including statement ties, beta and WACC;
   - {c['model']} integrated checks on all five quarterly cases through FY31: cash and debt roll-forwards, first gaps, the terminal year, the eight DCF sensitivities and the reverse DCF;
-  - {c['ncd']} checks on the NCD case and its pricing.
+  - {c['ncd']} checks on the NCD case and its pricing;
+  - {c['wc']} checks on the working-capital analysis and its case.
 - **The written decision moves with the model.** The deck, brief and report must quote the same decision and figures as the workbook. A separate Excel copy is recalculated at a different tranche size and republished.{alt_line}
 - **Tests on every push** (GitHub Actions, Linux). CI runs:
   - the pytest suite (NCD spread and coverage arithmetic, sourced comparables, workbook vs independent rebuild);
