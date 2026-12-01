@@ -1,4 +1,4 @@
-"""Write an editable 19-slide investment banking pitch book from recalculated Excel results."""
+"""Write an editable 20-slide investment banking pitch book from recalculated Excel results."""
 from results import *
 from decision_slides import place
 from pptx import Presentation
@@ -138,6 +138,8 @@ def build():
     place(18,(base,table,stat,note,txt))
     from ncd_slide import place_ncd
     place_ncd((base,table,stat,note,txt))
+    from wc_slide import place_wc
+    place_wc((base,table,stat,note,txt))
     R.save(publish_path('output/CEAT_Investment_Banking_Pitch_Book.pptx'))
 if __name__=='__main__':build()
 

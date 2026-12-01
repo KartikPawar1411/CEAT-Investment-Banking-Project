@@ -19,10 +19,11 @@
 |---|---|
 | [**Tearsheet**](output/CEAT_Deal_Tearsheet.pdf) | One landscape page: recommendation, six funding cases, cash path, valuation range, implied margin, NCD pricing |
 | [**Investment brief**](output/CEAT_Valuation_Summary.pdf) | One A4 page for the investment committee: the decision argued in prose, five funding cases, release conditions |
-| [**Excel model**](output/CEAT_Financial_Valuation_Model.xlsx) | 32 sheets, every output a live formula. Start at Cover & Dashboard, then Funding Decision; edit the blue cells in Funding Inputs |
-| [**Pitch book**](output/CEAT_Investment_Banking_Pitch_Book.pptx) ([PDF](output/CEAT_Investment_Banking_Pitch_Book.pdf)) | 19 slides. Slides 2–3: decision and capital requirement. Slides 13–15: operating case vs the market. Slide 19: NCD case |
+| [**Excel model**](output/CEAT_Financial_Valuation_Model.xlsx) | 34 sheets, every output a live formula. Start at Cover & Dashboard, then Funding Decision; edit the blue cells in Funding Inputs |
+| [**Pitch book**](output/CEAT_Investment_Banking_Pitch_Book.pptx) ([PDF](output/CEAT_Investment_Banking_Pitch_Book.pdf)) | 20 slides. Slides 2–3: decision and capital requirement. Slides 13–15: operating case vs the market. Slide 19: NCD case. Slide 20: working capital |
 | [**Research report**](reports/CEAT_Investment_Banking_Research_Report.md) | Company and sector evidence, forecast economics, peer and intrinsic valuation, risks and references |
 | [**NCD funding case**](docs/ncd_case.md) | Sixth funding case: a five-year NCD for the ₹300cr tranche, priced from 5 AA/AA+ tyre-sector issues |
+| [**Working-capital analysis**](docs/wc_case.md) | Cash conversion cycle FY22–Sep 2026, supplier finance and receivables discounting sized against the on-time peak bridge |
 | [**Input lineage**](data/processed/input_register.csv) · [**sources**](data/sources.csv) | 660 inputs traced to filing, page, reporting unit and conversion; 82 dated sources |
 | [**Validation**](reports/validation.md) · [**threshold test**](reports/decision_threshold_test.csv) | Independent checks, and a separately recalculated decision at a different tranche size |
 
@@ -86,7 +87,7 @@ The normalized DCF gives ₹3,324 per share versus the ₹3,545.80 close. It ass
 
 - **Frozen primary evidence.** The issuer and market archive in `data/raw` is pinned by SHA-256. 144 source checks confirm the hashes, the cutoff date, the price panels and that material filed values appear on the cited pages. 660 inputs are traced in the [input register](data/processed/input_register.csv) to document, page, reporting unit and conversion.
 - **Independent reconstructions.** Each model is rebuilt in Python, outside the workbook formulas, and compared:
-  - 129 quality-control checks across 11,709 cached Excel formulas, including statement ties, beta and WACC;
+  - 129 quality-control checks across 13,115 cached Excel formulas, including statement ties, beta and WACC;
   - 984 integrated checks on all five quarterly cases through FY31: cash and debt roll-forwards, first gaps, the terminal year, the eight DCF sensitivities and the reverse DCF;
   - 816 checks on the NCD case and its pricing.
 - **The written decision moves with the model.** The deck, brief and report must quote the same decision and figures as the workbook. A separate Excel copy is recalculated at a different tranche size and republished. At a ₹150cr tranche the same generators write **FINANCE BEFORE RELEASE** in the deck, brief and report, so the wording is driven by the model.

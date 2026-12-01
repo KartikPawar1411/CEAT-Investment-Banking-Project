@@ -64,9 +64,10 @@ def build():
 | [**Tearsheet**](output/CEAT_Deal_Tearsheet.pdf) | One landscape page: recommendation, six funding cases, cash path, valuation range, implied margin, NCD pricing |
 | [**Investment brief**](output/CEAT_Valuation_Summary.pdf) | One A4 page for the investment committee: the decision argued in prose, five funding cases, release conditions |
 | [**Excel model**](output/CEAT_Financial_Valuation_Model.xlsx) | {c['sheets']} sheets, every output a live formula. Start at Cover & Dashboard, then Funding Decision; edit the blue cells in Funding Inputs |
-| [**Pitch book**](output/CEAT_Investment_Banking_Pitch_Book.pptx) ([PDF](output/CEAT_Investment_Banking_Pitch_Book.pdf)) | 19 slides. Slides 2–3: decision and capital requirement. Slides 13–15: operating case vs the market. Slide 19: NCD case |
+| [**Pitch book**](output/CEAT_Investment_Banking_Pitch_Book.pptx) ([PDF](output/CEAT_Investment_Banking_Pitch_Book.pdf)) | 20 slides. Slides 2–3: decision and capital requirement. Slides 13–15: operating case vs the market. Slide 19: NCD case. Slide 20: working capital |
 | [**Research report**](reports/CEAT_Investment_Banking_Research_Report.md) | Company and sector evidence, forecast economics, peer and intrinsic valuation, risks and references |
 | [**NCD funding case**](docs/ncd_case.md) | Sixth funding case: a five-year NCD for the {cash(v(NP, 'B25'))} tranche, priced from {len(comps)} AA/AA+ tyre-sector issues |
+| [**Working-capital analysis**](docs/wc_case.md) | Cash conversion cycle FY22–Sep 2026, supplier finance and receivables discounting sized against the on-time peak bridge |
 | [**Input lineage**](data/processed/input_register.csv) · [**sources**](data/sources.csv) | {len(register)} inputs traced to filing, page, reporting unit and conversion; {len(sources)} dated sources |
 | [**Validation**](reports/validation.md) · [**threshold test**](reports/decision_threshold_test.csv) | Independent checks, and a separately recalculated decision at a different tranche size |
 

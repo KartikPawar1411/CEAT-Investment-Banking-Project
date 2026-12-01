@@ -22,6 +22,8 @@ jobs:
         run: cd src && python verify_expansion.py
       - name: Independent rebuild of the NCD case and its pricing
         run: cd src && CEAT_CHECK_MODEL=../output/CEAT_Financial_Valuation_Model.xlsx python verify_ncd.py
+      - name: Independent rebuild of the working-capital analysis and WC case
+        run: cd src && CEAT_CHECK_MODEL=../output/CEAT_Financial_Valuation_Model.xlsx python verify_wc.py
       - name: Tests
         run: python -m pytest -q
       - name: README figures match the workbook

@@ -149,5 +149,7 @@ def finish(ns):
     upgrade(wb)
     from ncd_case import add_ncd
     add_ncd(wb)
+    from wc_case import add_wc
+    add_wc(wb)
     OUT.parent.mkdir(exist_ok=True);wb.save(OUT)
 
