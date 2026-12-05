@@ -53,9 +53,11 @@ pdfmetrics.registerFontFamily('Body', normal='Body', bold='Bold', italic='Body',
 NAVY, TEAL, GREY, PALE, MINT, RED, GOLD, SLATE = (colors.HexColor(h) for h in (
     '#0A2540', '#1F5AA6', '#5E6878', '#EEF2F7', '#A9C1E0', '#B42318', '#A9C1E0', '#7F9CC2'))
 RULE = colors.HexColor('#D0D7E1')
-base = ParagraphStyle('b', fontName='Body', fontSize=8.2, leading=10.1, textColor=colors.HexColor('#0A2540'))
-small = ParagraphStyle('s', parent=base, fontSize=6.8, leading=8.2, textColor=GREY)
-head = ParagraphStyle('h', parent=base, fontName='Bold', fontSize=9.6, leading=11.6, textColor=colors.white, backColor=NAVY, borderPadding=(2, 3, 2, 3), spaceBefore=6, spaceAfter=5)
+# DejaVu Sans (the non-Windows fallback) sets about 12% wider than Calibri; shrink so the page still fits
+FS = 1.0 if 'calibri' in REG.lower() else 0.88
+base = ParagraphStyle('b', fontName='Body', fontSize=8.2 * FS, leading=10.1 * FS, textColor=colors.HexColor('#0A2540'))
+small = ParagraphStyle('s', parent=base, fontSize=6.8 * FS, leading=8.2 * FS, textColor=GREY)
+head = ParagraphStyle('h', parent=base, fontName='Bold', fontSize=9.6 * FS, leading=11.6 * FS, textColor=colors.white, backColor=NAVY, borderPadding=(2, 3, 2, 3), spaceBefore=6, spaceAfter=5)
 
 HDR_BG = NAVY
 _NEG = re.compile(r"^[−-]\s?((?:US\$|SAR |INR |Rs |₹|\$)?[\d,]*\.?\d+(?:\s?(?:%|x|bp|pp|cr|mn|bn|m))?)$")
