@@ -1,3 +1,4 @@
+import re
 """Build output/CEAT_Deal_Tearsheet.pdf: a one-page landscape deal tearsheet.
 
 Every figure is read from the recalculated workbook (output/CEAT_Financial_Valuation_Model.xlsx) through the same
@@ -54,7 +55,40 @@ NAVY, TEAL, GREY, PALE, MINT, RED, GOLD, SLATE = (colors.HexColor(h) for h in (
 RULE = colors.HexColor('#D0D7E1')
 base = ParagraphStyle('b', fontName='Body', fontSize=8.2, leading=10.1, textColor=colors.HexColor('#0A2540'))
 small = ParagraphStyle('s', parent=base, fontSize=6.8, leading=8.2, textColor=GREY)
-head = ParagraphStyle('h', parent=base, fontName='Bold', fontSize=9.6, leading=11.6, textColor=NAVY, spaceAfter=2)
+head = ParagraphStyle('h', parent=base, fontName='Bold', fontSize=9.6, leading=11.6, textColor=colors.white, backColor=NAVY, borderPadding=(2, 3, 2, 3), spaceBefore=6, spaceAfter=5)
+
+HDR_BG = NAVY
+_NEG = re.compile(r"^[−-]\s?((?:US\$|SAR |INR |Rs |₹|\$)?[\d,]*\.?\d+(?:\s?(?:%|x|bp|pp|cr|mn|bn|m))?)$")
+_BLANK = {"", "–", "—", "-", "n/a", "n.a.", "n.m."}
+
+
+def _isnum(s):
+    s = re.sub(r"<[^>]+>", "", str(s)).strip()
+    return bool(s) and len(s) < 22 and (s[0].isdigit() or s[0] in "-−+($₹~" or s.startswith(("US$", "SAR", "INR", "Rs", "USD")))
+
+
+def cells(rows, bold_cols=(0,), bold_rows=(), style=None):
+    """Banking table cells: white bold header on navy, figure columns right-aligned, bare negatives in brackets."""
+    st = style or base
+    ncol = max(len(r) for r in rows)
+    body = rows[1:] or rows
+    numc = []
+    for j in range(ncol):
+        col = [r[j] for r in body if j < len(r) and re.sub(r"<[^>]+>", "", str(r[j])).strip().lower() not in _BLANK]
+        numc.append(j > 0 and bool(col) and sum(_isnum(c) for c in col) * 2 >= len(col))
+    out = []
+    for i, r in enumerate(rows):
+        line = []
+        for j, c in enumerate(r):
+            txt = str(c)
+            if i and _NEG.match(txt.strip()):
+                txt = _NEG.sub(r"(\1)", txt.strip())
+            if i == 0 or j in bold_cols or i in bold_rows:
+                txt = f"<b>{txt}</b>"
+            line.append(Paragraph(txt, ParagraphStyle(f"c{i}{j}", parent=st, alignment=2 if numc[j] else 0,
+                                                      textColor=colors.white if i == 0 else st.textColor)))
+        out.append(line)
+    return out
 W, H = landscape(A4)
 M = 0.38 * inch
 GUTTER = 0.2 * inch
@@ -100,9 +134,9 @@ def kv(rows, w0=1.2 * inch):
 
 
 def grid(rows, widths, highlight=None):
-    data = [[Paragraph(f'<b>{c}</b>' if i == 0 or j == 0 else c, base) for j, c in enumerate(r)] for i, r in enumerate(rows)]
+    data = cells(rows)
     tbl = Table(data, colWidths=widths)
-    st = [('BACKGROUND', (0, 0), (-1, 0), PALE), ('LINEBELOW', (0, 0), (-1, -1), 0.3, RULE),
+    st = [('BACKGROUND', (0, 0), (-1, 0), HDR_BG), ('LINEBELOW', (0, 0), (-1, -1), 0.3, RULE),
           ('LEFTPADDING', (0, 0), (-1, -1), 2), ('RIGHTPADDING', (0, 0), (-1, -1), 2),
           ('TOPPADDING', (0, 0), (-1, -1), 1.3), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.3), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]
     if highlight is not None:
@@ -182,6 +216,14 @@ def header(canvas, doc):
     canvas.saveState()
     canvas.setFillColor(NAVY)
     canvas.rect(0, H - 0.8 * inch, W, 0.8 * inch, stroke=0, fill=1)
+    canvas.setFillColor(colors.HexColor("#1F5AA6"))
+    canvas.rect(0, H - 0.8 * inch - 2.5, W, 2.5, stroke=0, fill=1)
+    canvas.setFont('Body', 5.8)
+    canvas.setFillColor(colors.HexColor("#A9C1E0"))
+    canvas.drawRightString(W - M, H - 0.16 * inch, "FOR DISCUSSION PURPOSES ONLY")
+    canvas.setStrokeColor(colors.HexColor("#D0D7E1"))
+    canvas.setLineWidth(0.5)
+    canvas.line(M, 0.37 * inch, W - M, 0.37 * inch)
     stats = [(outcome(), 'recommendation'), (cash(v(F, 'C4')), 'peak on-time bridge'),
              (price(v(ND, 'B36')), 'normalized DCF / share')]
     x = W - M

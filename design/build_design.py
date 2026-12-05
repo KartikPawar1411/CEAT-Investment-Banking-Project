@@ -105,7 +105,7 @@ kp = [("Self-funded on time", cash(v(F, "G4")), f"of {cash(TRANCHE)} tranche"), 
       ("First breach", str(v(F, "B4")), f"{cash(FLOOR)} floor"), ("NCD coupon", f"{v(NP, 'B27') * 100:.2f}%", "5-year, top of range"),
       ("Normalized DCF", price(dcf), f"close {CLOSE_TXT}")]
 short_cases = (["Case", "First gap", "Peak bridge"], [r[:3] for r in cases])
-onepager = {"page_title": "CEAT funding decision summary", "h": 1200, "board": "Committee one-pager", "eyebrow": "CEAT Limited · Investment committee summary",
+onepager = {"page_title": "CEAT funding decision summary", "h": 850, "board": "Committee one-pager", "eyebrow": "CEAT Limited · Investment committee summary",
             "title": "Defer the capacity tranche: the funding plan is short", "subline": f"NSE: CEATLTD · valuation date 6 November 2026 · consolidated, ₹ crore",
             "rec_title": "Decision", "rec_lines": [(f"{outcome()}.", ""), ("Peak bridge:", f"{cash(v(F, 'C4'))} on time, {cash(v(F, 'C8'))} funded stress")],
             "kpis": kp,
@@ -122,7 +122,7 @@ onepager = {"page_title": "CEAT funding decision summary", "h": 1200, "board": "
             "boxes": [("Release conditions", f"Documented term funding · monthly forecasts clearing {cash(FLOOR)} · committed downside backstop"),
                       ("Assumptions", "Tranche, cash floor, bridge and financing terms are analyst assumptions, not company covenants")],
             "foot": FOOT}
-dash = {"page_title": "CEAT model dashboard redesign", "h": 1400, "board": "Model dashboard redesign", "brand": "CEAT · Expansion financing model",
+dash = {"page_title": "CEAT model dashboard redesign", "h": 1160, "board": "Model dashboard redesign", "brand": "CEAT · Expansion financing model",
         "tag": "6 Nov 2026", "toggles": ["On time", "Delay", "External", "Stress"], "toggle_label": "Funding case",
         "nav": ["Funding Decision", "Cover & Dashboard", "Funding Inputs", "FY Forecast", "Normalized DCF", "Valuation Summary",
                 "Trading Comps", "Peer Diagnostics", "NCD case", "Sources & Assumptions"],
