@@ -10,7 +10,7 @@ def build():
     regular=os.environ.get('CEAT_FONT_REGULAR','C:/Windows/Fonts/calibri.ttf')
     bold=os.environ.get('CEAT_FONT_BOLD','C:/Windows/Fonts/calibrib.ttf')
     pdfmetrics.registerFont(TTFont('Body',regular));pdfmetrics.registerFont(TTFont('Bold',bold))
-    navy='#15354A';teal='#167D76';grey='#526A76';pale='#E9F1F2';white='#FFFFFF'
+    navy='#0A2540';teal='#1F5AA6';grey='#5E6878';pale='#EEF2F7';white='#FFFFFF'
     c=canvas.Canvas(str(publish_path('output/CEAT_Valuation_Summary.pdf')),pagesize=A4)
     W,H=A4;c.setTitle('CEAT Limited | Valuation summary | 6 November 2026');c.setAuthor('Independent academic simulation')
     def txt(x,y,t,size=11,font='Body',color=navy):c.setFont(font,size);c.setFillColor(HexColor(color));c.drawString(x,H-y,t)
@@ -24,9 +24,9 @@ def build():
             else:current=trial
         if current:txt(x,y,current,size,'Body',color)
         return y+leading
-    rect(0,0,W,115,navy);txt(34,33,'CEAT LIMITED   /   INVESTMENT COMMITTEE',10,'Bold','#9AD1C7')
+    rect(0,0,W,115,navy);txt(34,33,'CEAT LIMITED   /   INVESTMENT COMMITTEE',10,'Bold','#A9C1E0')
     txt(33,73,'Funding the next capacity tranche',26,'Bold',white)
-    txt(35,96,'6 November 2026   |   Consolidated   |   INR crore unless indicated',11,'Body','#CCDFE0')
+    txt(35,96,'6 November 2026   |   Consolidated   |   INR crore unless indicated',11,'Body','#D0D7E1')
     txt(34,146,outcome(),15,'Bold',teal)
     lines(34,168,gate(),526,12,15)
     for x,label,value in [(34,'SELF-FUNDED ON TIME',cv(F,'G4')),(216,'PROPOSED TRANCHE',cv(FI,'B5')),(395,'PEAK BASE BRIDGE',cv(F,'C4'))]:
@@ -44,7 +44,7 @@ def build():
     lines(34,594,f'The original {price(v(ND,"B48"))} DCF required {cv(ND,"B50")} of FY31-equivalent cash flow against {cv(ND,"B49")} modeled. The upgraded market-clearing case requires a {percent(ND,"B42")} FY31 EBITDA margin, allowing for growth reinvestment.',524,10.8,14)
     txt(34,669,'Release conditions',13,'Bold',teal)
     lines(34,687,f'Confirm rollover and firm funding. Delay orders if any quarter misses the {cv(FI,"B4")} floor. Re-test recovery if basket inflation exceeds the 3–3.5% Q3 outlook. Reserve the separate US$44m trademark payment in Q2 FY29.',524,10.7,13)
-    rect(34,744,527,1,'#C8D6D8')
+    rect(34,744,527,1,'#D0D7E1')
     lines(34,763,'Sources: CEAT FY26 notes 20, 42 and 52; Oct 14 H1 results pp16–20; Oct 15 call pp3–4, 13–14; NSE close, peer filings, CCIL and July ERP. The tranche, cash floor and financing terms are analyst assumptions.',524,9.2,11)
     txt(34,817,'Independent public-information analysis',9,'Body',grey)
     c.save()

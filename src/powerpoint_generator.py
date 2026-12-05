@@ -9,7 +9,7 @@ from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_TICK_MARK
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
 import math
-NAVY='17374C'; DEEP='102C40'; TEAL='087D76'; GOLD='9A713E';GRAY='526874';PALE='E8F2F1';LIGHT='F1F4F5';WHITE='FFFFFF';BLACK='19303F';LINE='C7D4D7'
+NAVY='0A2540'; DEEP='081D33'; TEAL='1F5AA6'; GOLD='A9C1E0';GRAY='5E6878';PALE='EEF2F7';LIGHT='F4F6F9';WHITE='FFFFFF';BLACK='0A2540';LINE='D0D7E1'
 rgb=RGBColor.from_string
 IN=Inches
 R=Presentation();R.slide_width=IN(13.333);R.slide_height=IN(7.5)
@@ -59,7 +59,7 @@ def chart(s,x,y,w,h,categories,data,kind=XL_CHART_TYPE.COLUMN_CLUSTERED,fmt='#,#
     for axis in [ch.category_axis,ch.value_axis]:
         axis.tick_labels.font.size=Pt(10);axis.tick_labels.font.color.rgb=rgb(GRAY);axis.major_tick_mark=XL_TICK_MARK.NONE;axis.minor_tick_mark=XL_TICK_MARK.NONE
         axis.format.line.color.rgb=rgb(LINE)
-    ax=ch.value_axis;ax.tick_labels.number_format=fmt;ax.has_major_gridlines=True;ax.major_gridlines.format.line.color.rgb=rgb('DCE5E6');ax.major_gridlines.format.line.width=Pt(.6)
+    ax=ch.value_axis;ax.tick_labels.number_format=fmt;ax.has_major_gridlines=True;ax.major_gridlines.format.line.color.rgb=rgb('E3E8EF');ax.major_gridlines.format.line.width=Pt(.6)
     if maxval is not None:ax.maximum_scale=maxval
     if minval is not None:ax.minimum_scale=minval
     for j,ss in enumerate(ch.series):
@@ -77,15 +77,15 @@ def football(s):
         xx=x+.78+i*1.58;lo,mid,hi=series(VS,r,'BCD');color=TEAL if i<4 else GOLD
         box(s,xx-.15,yy(hi),.30,yy(lo)-yy(hi),color);box(s,xx-.23,yy(mid)-.018,.46,.036,DEEP)
         txt(s,xx-.65,y+h+.13,1.32,.47,['EV / sales','EV / EBITDA','EV / EBIT','P/E','DCF'][i],11,NAVY,True,PP_ALIGN.CENTER)
-    price_y=yy(v(TC,'B8'));box(s,x,price_y,w,.023,'A74732')
+    price_y=yy(v(TC,'B8'));box(s,x,price_y,w,.023,'B42318')
 def build():
     s=R.slides.add_slide(R.slide_layouts[6]);s.background.fill.solid();s.background.fill.fore_color.rgb=rgb(DEEP)
-    box(s,.67,.75,.62,.06,'72C1B7');txt(s,.68,1.05,11,.30,'INDIA  /  AUTOMOBILE COMPONENTS',12,'98C6C6',True)
+    box(s,.67,.75,.62,.06,'A9C1E0');txt(s,.68,1.05,11,.30,'INDIA  /  AUTOMOBILE COMPONENTS',12,'A9C1E0',True)
     txt(s,.65,1.91,12,1.0,'CEAT LIMITED',53,WHITE,True)
     txt(s,.70,3.01,11.8,1.16,'Strategic advisory, corporate valuation\nand growth opportunities',30,WHITE)
-    txt(s,.72,4.53,11,.45,'Investment Banking Pitch Book  |  Valuation as of 6 November 2026',18,'ACD0D0')
-    box(s,.71,6.45,11.93,.018,'55707E')
-    txt(s,.71,6.66,10.7,.55,'November 2026  ·  Independent academic simulation  ·  NSE CEATLTD  /  BSE 500878',11,'C0D2D7');txt(s,12.01,6.68,.62,.34,'01',12,WHITE,True,PP_ALIGN.RIGHT)
+    txt(s,.72,4.53,11,.45,'Investment Banking Pitch Book  |  Valuation as of 6 November 2026',18,'C9D7EA')
+    box(s,.71,6.45,11.93,.018,'5E6878')
+    txt(s,.71,6.66,10.7,.55,'November 2026  ·  Independent academic simulation  ·  NSE CEATLTD  /  BSE 500878',11,'C9D7EA');txt(s,12.01,6.68,.62,.34,'01',12,WHITE,True,PP_ALIGN.RIGHT)
     fy=['FY22','FY23','FY24','FY25','FY26'];future=['FY27E','FY28E','FY29E','FY30E','FY31E']
     place(2,(base,table,stat,note,txt))
     place(3,(base,table,stat,note,txt))

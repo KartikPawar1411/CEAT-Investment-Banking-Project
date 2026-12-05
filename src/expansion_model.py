@@ -21,10 +21,10 @@ def sheet(wb,name,title,heads):
     w.append([title]);w.append([]);w.append(heads)
     w.freeze_panes='B4';w.sheet_view.showGridLines=False
     for c in w[3]:
-        c.fill=PatternFill('solid',fgColor='18394B');c.font=Font(name='Calibri',bold=True,color='FFFFFF',size=10)
+        c.fill=PatternFill('solid',fgColor='0A2540');c.font=Font(name='Calibri',bold=True,color='FFFFFF',size=10)
         c.alignment=Alignment(wrap_text=True,vertical='center')
     w.row_dimensions[3].height=34;w.column_dimensions['A'].width=39
-    w['A1'].font=Font(name='Calibri',size=17,bold=True,color='11675F');w.row_dimensions[1].height=30
+    w['A1'].font=Font(name='Calibri',size=17,bold=True,color='1F5AA6');w.row_dimensions[1].height=30
     for j in range(2,len(heads)+1):w.column_dimensions[L(j)].width=16
     return w
 def setcell(w,r,c,val,fmt=NUM):

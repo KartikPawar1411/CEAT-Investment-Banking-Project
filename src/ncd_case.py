@@ -25,7 +25,7 @@ HISTORY = {16: 'H12', 18: 'H14', 19: 'H15'}  # H1 FY27 actuals completing FY27, 
 def band(w, r, heads):
     for c, text in enumerate(heads, 1):
         z = w.cell(r, c, text)
-        z.fill = PatternFill('solid', fgColor='18394B')
+        z.fill = PatternFill('solid', fgColor='0A2540')
         z.font = Font(name='Calibri', bold=True, color='FFFFFF', size=10)
         z.alignment = Alignment(wrap_text=True, vertical='center')
     w.row_dimensions[r].height = 34

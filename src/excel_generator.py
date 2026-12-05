@@ -25,7 +25,7 @@ def sheet(name,sub):
     w['A1']=name;w['A2']=sub;w.sheet_properties.pageSetUpPr.fitToPage=True
     w.column_dimensions['A'].width=39;w.row_dimensions[1].height=33;w.row_dimensions[2].height=32
     for i in range(2,18):w.column_dimensions[col(i)].width=16
-    w.sheet_properties.tabColor='157B76' if name in [D,DC,VS] else '19364C'
+    w.sheet_properties.tabColor='1F5AA6' if name in [D,DC,VS] else '0A2540'
     return w
 def lab(w,r,t):w.cell(r,1,t)
 def put(w,r,c,v,fmt=N):
@@ -36,7 +36,7 @@ def row(w,r,items,start=1):
 def header(w,n,items):
     row(w,n,items)
     for c in range(1,len(items)+1):
-        p=w.cell(n,c);p.fill=PatternFill('solid',fgColor='17364B');p.font=Font(name='Calibri',size=10,bold=True,color='FFFFFF');p.alignment=Alignment(vertical='center',wrap_text=True)
+        p=w.cell(n,c);p.fill=PatternFill('solid',fgColor='0A2540');p.font=Font(name='Calibri',size=10,bold=True,color='FFFFFF');p.alignment=Alignment(vertical='center',wrap_text=True)
     w.row_dimensions[n].height=34
 def ref(s,addr):return "'"+s+"'!"+addr
 def link(w,r,c,s,addr,fmt=N):put(w,r,c,'='+ref(s,addr),fmt)
@@ -50,7 +50,7 @@ def formula(w,r,label,expression,cols=range(2,10),fmt=N):
     for c in cols:put(w,r,c,'='+expression(col(c),c),fmt)
 def sub(w,r,text):
     lab(w,r,text)
-    w.cell(r,1).font=Font(name='Calibri',bold=True,color='177975',size=11)
+    w.cell(r,1).font=Font(name='Calibri',bold=True,color='1F5AA6',size=11)
 for n,t in zip(S,[
  '6 November 2026  |  Consolidated  |  INR crore unless indicated','Blue = editable input   •   Green = cross-sheet formula   •   Black = same-sheet calculation',
  'FY ends 31 March. Q2 and half-year figures are independently rounded to whole crore.','Current assets include disposal groups held for sale. Debt includes lease obligations where indicated.',

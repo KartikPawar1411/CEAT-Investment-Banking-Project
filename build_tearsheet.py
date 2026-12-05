@@ -50,9 +50,9 @@ pdfmetrics.registerFont(TTFont('Bold', BOLD))
 pdfmetrics.registerFontFamily('Body', normal='Body', bold='Bold', italic='Body', boldItalic='Bold')
 
 NAVY, TEAL, GREY, PALE, MINT, RED, GOLD, SLATE = (colors.HexColor(h) for h in (
-    '#15354A', '#167D76', '#526A76', '#E9F1F2', '#9AD1C7', '#A23B2A', '#A57439', '#8A97A8'))
-RULE = colors.HexColor('#D3DEE0')
-base = ParagraphStyle('b', fontName='Body', fontSize=8.2, leading=10.1, textColor=colors.HexColor('#1C2B33'))
+    '#0A2540', '#1F5AA6', '#5E6878', '#EEF2F7', '#A9C1E0', '#B42318', '#A9C1E0', '#7F9CC2'))
+RULE = colors.HexColor('#D0D7E1')
+base = ParagraphStyle('b', fontName='Body', fontSize=8.2, leading=10.1, textColor=colors.HexColor('#0A2540'))
 small = ParagraphStyle('s', parent=base, fontSize=6.8, leading=8.2, textColor=GREY)
 head = ParagraphStyle('h', parent=base, fontName='Bold', fontSize=9.6, leading=11.6, textColor=NAVY, spaceAfter=2)
 W, H = landscape(A4)
@@ -106,7 +106,7 @@ def grid(rows, widths, highlight=None):
           ('LEFTPADDING', (0, 0), (-1, -1), 2), ('RIGHTPADDING', (0, 0), (-1, -1), 2),
           ('TOPPADDING', (0, 0), (-1, -1), 1.3), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.3), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]
     if highlight is not None:
-        st.append(('BACKGROUND', (0, highlight), (-1, highlight), colors.HexColor('#E3F0EE')))
+        st.append(('BACKGROUND', (0, highlight), (-1, highlight), colors.HexColor('#EEF2F7')))
     tbl.setStyle(TableStyle(st))
     return tbl
 
@@ -161,7 +161,7 @@ def football(width, height=1.95 * inch):
     band = (top - bottom) / len(rows)
     for i, (label, lo, mid, hi, col) in enumerate(rows):
         yc = top - band * (i + 0.5)
-        d.add(String(x0 - 4, yc - 2.3, label, fontName='Body', fontSize=6.3, fillColor=colors.HexColor('#1C2B33'), textAnchor='end'))
+        d.add(String(x0 - 4, yc - 2.3, label, fontName='Body', fontSize=6.3, fillColor=colors.HexColor('#0A2540'), textAnchor='end'))
         d.add(Rect(xs(lo), yc - band * 0.3, xs(hi) - xs(lo), band * 0.6, fillColor=col, strokeColor=None))
         d.add(Line(xs(mid), yc - band * 0.38, xs(mid), yc + band * 0.38, strokeColor=colors.white, strokeWidth=1.2))
         d.add(String(xs(lo) - 2, yc - 2.2, f'{lo:,.0f}', fontName='Body', fontSize=5.6, fillColor=GREY, textAnchor='end'))
@@ -212,7 +212,7 @@ def header(canvas, doc):
 
 def col1():
     out = [Paragraph('Recommendation', head),
-           Paragraph(f'<font name="Bold" color="#167D76">{outcome()}.</font> {action()} '
+           Paragraph(f'<font name="Bold" color="#1F5AA6">{outcome()}.</font> {action()} '
                      f'{cash(v(F, "G4"))} of the {cash(TRANCHE)} tranche can be paid on time from internal cash.', base),
            Spacer(1, 4), kv([
                ('Cash floor', f'{cash(FLOOR)} at every quarter-end (analyst floor)'),

@@ -106,19 +106,19 @@ def finish(ns):
         for cells in w.iter_rows():
             for v in cells:
                 if v.value is None or v.row<=2 or v.fill.patternType=='solid':continue
-                val=v.value;colr='172E3E'
+                val=v.value;colr='0A2540'
                 if v.data_type=='f':colr='008342' if '!' in val else '000000'
                 elif isinstance(val,(int,float,dt.date)):colr='164BC0'
                 if v.font.bold:continue
                 v.font=Font(name='Calibri',size=11,color=colr)
                 if isinstance(val,(float,int)) and v.number_format=='General':v.number_format=N
-        w.merge_cells('A1:F1');w.merge_cells('A2:I2');w['A1'].fill=PatternFill('solid',fgColor='15374D');w['A1'].font=Font(name='Calibri',size=19,bold=True,color='FFFFFF')
-        w['A1'].alignment=Alignment(vertical='center',indent=1);w['A2'].font=Font(name='Calibri',italic=True,color='506C77',size=11);w['A2'].alignment=Alignment(vertical='center',wrap_text=True)
+        w.merge_cells('A1:F1');w.merge_cells('A2:I2');w['A1'].fill=PatternFill('solid',fgColor='0A2540');w['A1'].font=Font(name='Calibri',size=19,bold=True,color='FFFFFF')
+        w['A1'].alignment=Alignment(vertical='center',indent=1);w['A2'].font=Font(name='Calibri',italic=True,color='5E6878',size=11);w['A2'].alignment=Alignment(vertical='center',wrap_text=True)
         w.print_options.horizontalCentered=True;w.sheet_view.showGridLines=False
     for sn,rs in [(D,[10,11,12]),(DC,[15,22,29,31,33]),(WA,[18]),(IS,[12,14,21]),(BS,[26,31]),(CF,[15,16]),(VS,[9,11])]:
         for r in rs:
             for p in wb[sn][r][:min(wb[sn].max_column,9)]:
-                p.fill=PatternFill('solid',fgColor='DDEFEF')
+                p.fill=PatternFill('solid',fgColor='E4ECF6')
     for sn in [IS,BS,CF,RA]:
         w=wb[sn];w['A34']='Source by period';row(w,35,['PDF page(s)','AR23 126–127','AR23 126–127','AR24 122–123','AR26 138–139','AR26 138–139','H1 pp16–18','H1 pp16–18','H1 pp16–18'])
     w=wb[PE];header(w,40,['Strategic alternative','Value','Fit','Capital efficiency','Ease of execution','Risk containment','Speed','Long-term growth','Weighted score / 5'])

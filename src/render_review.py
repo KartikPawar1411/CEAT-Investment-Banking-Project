@@ -12,7 +12,7 @@ def render():
             if stem=='slide':
                 im.thumbnail((610,345));thumbs.append(im)
         for j in range(0,len(thumbs),6):
-            montage=Image.new('RGB',(1244,1095),'#cad3d5')
+            montage=Image.new('RGB',(1244,1095),'#D0D7E1')
             for k,im in enumerate(thumbs[j:j+6]):montage.paste(im,(8+(k%2)*619,8+(k//2)*361))
             montage.save(qa/f'slides-{j+1:02}.jpg',quality=90)
 if __name__=='__main__':render()

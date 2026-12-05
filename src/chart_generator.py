@@ -5,14 +5,14 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 from pathlib import Path
-NAVY='#19394D';TEAL='#147C77';GOLD='#A57439';GREY='#526976'
+NAVY='#0A2540';TEAL='#1F5AA6';GOLD='#A9C1E0';GREY='#5E6878'
 def build():
     p=ROOT/'charts';p.mkdir(exist_ok=True)
     years=['FY22','FY23','FY24','FY25','FY26']
     plt.rcParams.update({'font.family':'DejaVu Sans','axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'axes.labelcolor':GREY,'xtick.color':GREY,'ytick.color':GREY,'font.size':10})
     defs=[('01_revenue','Revenue from operations',[(IS,5,'Revenue')],False,False),('02_growth','Annual revenue growth',[(RA,5,'Growth')],True,False),('03_ebitda','Operating EBITDA and margin',[(IS,12,'EBITDA'),(RA,6,'EBITDA margin')],False,True),('04_profit','Group profit and net margin',[(IS,21,'Group PAT'),(RA,8,'Net margin')],False,True),('05_debt_cash','Debt and cash on hand',[(BS,25,'Borrowings + leases'),(BS,15,'Cash equivalents')],False,False),('06_cash_capex','Operating cash flow and capital expenditure',[(CF,5,'CFO'),(CF,6,'Cash capex')],False,False),('07_free_cash_flow','Three cash-flow measures',[(CF,15,'Cash after capex'),(CF,16,'FCFE proxy'),(RA,16,'UFCF proxy')],False,False),('08_returns','Return on capital and equity',[(RA,11,'ROE'),(RA,12,'ROIC')],True,False)]
     for key,title,lines,percent,twin in defs:
-        fig,ax=plt.subplots(figsize=(8.5,4.5));axes=[ax];ax.axhline(0,color='#B8C8CC',lw=.8);ax.set_xticks(range(5),years);ax.set_ylabel('%' if percent else 'INR crore');ax.grid(axis='y',alpha=.14);ax.set_axisbelow(True)
+        fig,ax=plt.subplots(figsize=(8.5,4.5));axes=[ax];ax.axhline(0,color='#C3CCD8',lw=.8);ax.set_xticks(range(5),years);ax.set_ylabel('%' if percent else 'INR crore');ax.grid(axis='y',alpha=.14);ax.set_axisbelow(True)
         for j,(sheet,r,label) in enumerate(lines):
             vals=series(sheet,r);t=ax
             if twin and j:

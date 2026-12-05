@@ -1,9 +1,9 @@
 # CEAT Limited | Expansion financing and valuation
 
 [![tests](https://github.com/KartikPawar1411/CEAT-Investment-Banking-Project/actions/workflows/tests.yml/badge.svg)](https://github.com/KartikPawar1411/CEAT-Investment-Banking-Project/actions/workflows/tests.yml)
-![sources](https://img.shields.io/badge/sources-82_dated%2C_660_traced_inputs-15354A)
-![checks](https://img.shields.io/badge/independent_checks-2,821-167D76)
-![scope](https://img.shields.io/badge/valuation_date-6_Nov_2026-526A76)
+![sources](https://img.shields.io/badge/sources-82_dated%2C_660_traced_inputs-0A2540)
+![checks](https://img.shields.io/badge/independent_checks-2,821-1F5AA6)
+![scope](https://img.shields.io/badge/valuation_date-6_Nov_2026-5E6878)
 
 **Can CEAT Limited (NSE: CEATLTD) pay for a ₹300cr capacity tranche on schedule without breaking its cash floor? A quarterly three-statement model built from CEAT's filings says no.**
 
@@ -26,6 +26,7 @@
 | [**Working-capital analysis**](docs/wc_case.md) | Cash conversion cycle FY22–Sep 2026, supplier finance and receivables discounting sized against the on-time peak bridge |
 | [**Input lineage**](data/processed/input_register.csv) · [**sources**](data/sources.csv) | 660 inputs traced to filing, page, reporting unit and conversion; 82 dated sources |
 | [**Validation**](reports/validation.md) · [**threshold test**](reports/decision_threshold_test.csv) | Independent checks, and a separately recalculated decision at a different tranche size |
+| [**Presentation design**](design/) | A 12-slide web deck, a committee one-pager and a dashboard redesign, all read from the recalculated workbook |
 
 ## The decision in 30 seconds
 
@@ -99,6 +100,18 @@ The normalized DCF gives ₹3,324 per share versus the ₹3,545.80 close. It ass
   - a rebuild of the tearsheet, which must stay one page.
 - **Stated limits.** The tranche, cash floor, bridge and financing terms are analyst assumptions, not company covenants. Unverified figures stay blank, never zero; see the model conventions below.
 
+## Presentation design
+
+`design/` adds a presentation layer in the same navy and blue palette as the tearsheet, pitch book and workbook.
+`python design/build_design.py` regenerates all of it from the recalculated workbook:
+
+- `design/slides/project/`: a 12-slide web deck (one HTML file per slide plus a shared `deck.css`)
+- `design/canvas/project/`: a committee one-pager (`Main.dc.html`) and a redesign of the model dashboard (`Dashboard.dc.html`)
+
+| One-pager | Deck |
+|---|---|
+| ![Committee one-pager](design/preview/one_pager.png) | ![Deck slides](design/preview/deck_slides_1.png) |
+
 ## Rebuild
 
 Use 64-bit Windows, desktop Microsoft Excel and PowerPoint registered for COM automation, PowerShell and Python 3.12+.
@@ -146,6 +159,7 @@ tests/               test_ncd_case.py
 output/              Excel model, pitch book (.pptx, .pdf), investment brief, tearsheet
 reports/             research report, validation results, decision threshold test
 docs/                ncd_case.md (NCD write-up), img/ (README images)
+design/              web deck, one-pager and dashboard design built from the workbook
 charts/              historical charts used in the deck and report
 scripts/             export_images.ps1
 ```

@@ -128,7 +128,7 @@ def dashboard(wb):
     for r,(n,expr,note) in enumerate(rows,4):
         w.cell(r,1,n);setcell(w,r,2,'='+expr);w.cell(r,3,note)
         for c in w[r][:3]:
-            if r%2==0:c.fill=PatternFill('solid',fgColor='E7F1EF')
+            if r%2==0:c.fill=PatternFill('solid',fgColor='EEF2F7')
             c.alignment=Alignment(vertical='center',wrap_text=True)
         w.row_dimensions[r].height=29
     for r,(a,b) in enumerate([('Funding Decision','Quarterly scenarios and liquidity'),('Normalized DCF','Market-implied margin and sensitivity'),('Lineage','Sources, reported values and unit conversions')],16):
